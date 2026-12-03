@@ -85,7 +85,7 @@ export const PRINT_STYLES = `
     font-family: Arial, Helvetica, sans-serif;
     width: 194mm;
     box-sizing: border-box;
-    padding-left: 5px;
+    padding-left: 20px;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
