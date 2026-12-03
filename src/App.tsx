@@ -1,11 +1,20 @@
 import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Clipboard, ClipboardCheck, Trash2, Send, Search, Package, Leaf, Box, Coffee, Beef } from 'lucide-react';
-import { DRY_STOCK_ITEMS, PACKAGING_ITEMS, FRESH_PRODUCE_ITEMS, CAFE_ITEMS, MEAT_ITEMS } from './constants';
+import { Clipboard, ClipboardCheck, Trash2, Send, Search, Package, Leaf, Box, Coffee, Beef, Printer } from 'lucide-react';
+import { DRY_STOCK_ITEMS, PACKAGING_ITEMS, FRESH_PRODUCE_ITEMS, CAFE_ITEMS, MEAT_ITEMS, type StockItem } from './constants';
+import PrintSheet, { PRINT_STYLES } from './PrintSheet';
 
 type TabType = 'dry-stock' | 'packaging' | 'fresh-produce' | 'cafe' | 'meat';
 
 const QTY_OPTIONS = ['1', '2', '3', '4', '5'];
+
+const TAB_ITEMS: Record<TabType, StockItem[]> = {
+  'dry-stock': DRY_STOCK_ITEMS,
+  'packaging': PACKAGING_ITEMS,
+  'fresh-produce': FRESH_PRODUCE_ITEMS,
+  'cafe': CAFE_ITEMS,
+  'meat': MEAT_ITEMS,
+};
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>(() => {
@@ -36,16 +45,21 @@ export default function App() {
   const [isCopied, setIsCopied] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
-  const currentItems = useMemo(() => {
-    switch (activeTab) {
-      case 'dry-stock': return DRY_STOCK_ITEMS;
-      case 'packaging': return PACKAGING_ITEMS;
-      case 'fresh-produce': return FRESH_PRODUCE_ITEMS;
-      case 'cafe': return CAFE_ITEMS;
-      case 'meat': return MEAT_ITEMS;
-      default: return [];
-    }
-  }, [activeTab]);
+  const [printTabs, setPrintTabs] = useState<TabType[] | null>(null);
+
+  const currentItems = useMemo(() => TAB_ITEMS[activeTab] ?? [], [activeTab]);
+
+  // Print once the print-only sheets have rendered, then remove them again
+  useEffect(() => {
+    if (!printTabs) return;
+    const clear = () => setPrintTabs(null);
+    window.addEventListener('afterprint', clear);
+    const timer = setTimeout(() => window.print(), 50);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('afterprint', clear);
+    };
+  }, [printTabs]);
 
   const filteredItems = useMemo(() => {
     return currentItems.filter(item =>
@@ -126,7 +140,8 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F5F0] text-[#026877] font-sans p-3 sm:p-4 md:p-8">
+    <>
+    <div className="min-h-screen bg-[#F5F5F0] text-[#026877] font-sans p-3 sm:p-4 md:p-8 print:hidden">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <header className="mb-6 md:mb-8 border-b border-[#026877] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -134,7 +149,21 @@ export default function App() {
             <h1 className="font-serif italic text-3xl md:text-4xl mb-1">Tamrab Thai</h1>
             <p className="text-[10px] md:text-xs uppercase tracking-widest opacity-60 font-mono">Order Manager</p>
           </div>
-          <div className="flex gap-2 self-start sm:self-auto">
+          <div className="flex flex-wrap gap-2 self-start sm:self-auto">
+            <button
+              onClick={() => setPrintTabs([activeTab])}
+              className="flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border border-[#026877] hover:bg-[#026877] hover:text-[#F5F5F0] transition-colors text-[10px] md:text-sm uppercase tracking-wider cursor-pointer"
+            >
+              <Printer size={14} />
+              Print Sheet
+            </button>
+            <button
+              onClick={() => setPrintTabs(tabs.map(t => t.id))}
+              className="flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border border-[#026877] hover:bg-[#026877] hover:text-[#F5F5F0] transition-colors text-[10px] md:text-sm uppercase tracking-wider cursor-pointer"
+            >
+              <Printer size={14} />
+              Print All
+            </button>
             <button
               onClick={clearAll}
               className="flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border border-[#026877] hover:bg-[#026877] hover:text-[#F5F5F0] transition-colors text-[10px] md:text-sm uppercase tracking-wider cursor-pointer"
@@ -328,6 +357,7 @@ export default function App() {
                 <li>Click "Reset Tab" to set all items in the current category to "-".</li>
                 <li>Click "Generate Order" to format the list for messaging.</li>
                 <li>Copy the result and paste it into your messaging app.</li>
+                <li>Click "Print Sheet" for an A4 check sheet of the current tab, or "Print All" for every tab (one page each). Choose "Save as PDF" in the print dialog to export.</li>
                 <li className="text-[#026877] font-bold">Note: All quantities are saved automatically on your device.</li>
               </ul>
             </div>
@@ -357,5 +387,15 @@ export default function App() {
         }
       `}</style>
     </div>
+
+    {printTabs && (
+      <div className="hidden print:block">
+        {printTabs.map(id => (
+          <PrintSheet key={id} title={tabs.find(t => t.id === id)!.label} items={TAB_ITEMS[id]} />
+        ))}
+      </div>
+    )}
+    <style>{PRINT_STYLES}</style>
+    </>
   );
 }
