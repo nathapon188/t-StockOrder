@@ -3,6 +3,7 @@ export interface StockItem {
   name: string;
   unit: string;
   units?: string[]; // Selectable units; `unit` is the default
+  qtyOptions?: string[]; // Overrides the default 1-5 qty dropdown
   category?: string;
   isDivider?: boolean;
 }
@@ -76,7 +77,6 @@ export const DRY_STOCK_ITEMS: StockItem[] = [
   { id: "vinegar", name: "Vinegar", unit: "Gallon" },
   { id: "salt", name: "Salt", unit: "Kg" },
   { id: "breadcrumbs", name: "Fine Breadcrumbs", unit: "kg" },
-  { id: "cling-wrap", name: "Cling Wrap (33cm)", unit: "Unit" },
   { id: "skewer", name: "Bamboo Skewer 6\"", unit: "Unit" },
   { id: "white-pepper", name: "White Pepper", unit: "Bag" },
   { id: "wok-brush", name: "Wok Brush Standard", unit: "Unit" },
@@ -130,6 +130,7 @@ export const PACKAGING_ITEMS: StockItem[] = [
   { id: "s-box", name: "Snack Box PCB6F", unit: "Spool" },  
   { id: "plastic-bag-m", name: "Plastic Bag (M)", unit: "Pack" },
   { id: "roll-bag-m", name: "Roll Bag", unit: "Roll" },
+  { id: "cling-wrap-eco", name: "Cling Wrap (Eco+) (33cm)", unit: "Unit" },
   { id: "straw1", name: "7mm Paper Straws", unit: "Pack" },   
   { id: "straw2", name: "10mm Jumbo Paper Straws", unit: "Pack" },
   { id: "wooden-knife", name: "Wooden Knife 160mm", unit: "Bag" },
@@ -147,7 +148,7 @@ export const FRESH_PRODUCE_ITEMS: StockItem[] = [
   { id: "basil", name: "Basil", unit: "Pack" },
   { id: "beansprout", name: "Beansprout", unit: "Bag" },
   { id: "broccoli", name: "Broccoli", unit: "Ctn" },
-  { id: "brown-onion", name: "Brown Onion", unit: "Bag" },  
+  { id: "brown-onion", name: "Brown Onion (Large)", unit: "Bag" },  
   { id: "cabbage-white", name: "Cabbage (White)", unit: "Head" },
   { id: "capsicum-red", name: "Capsicum (Red)", unit: "Bag", units: ["Ctn", "Bag"] },
   { id: "carrot", name: "Carrot", unit: "Ctn", units: ["Ctn", "Bag"] },
@@ -161,7 +162,8 @@ export const FRESH_PRODUCE_ITEMS: StockItem[] = [
   { id: "garlic-peeled", name: "Garlic (Peeled)", unit: "Pack" },
   { id: "green-bean", name: "Green Bean", unit: "Ctn", units: ["Ctn", "Bag"] },
   { id: "ginger-pc", name: "Ginger", unit: "Pc" },
-  { id: "kailan", name: "Kailan", unit: "Bunch" },
+  { id: "kaffir-lime-leaves", name: "Kaffir Lime Leaves", unit: "Pack", qtyOptions: ["1", "2"] },
+  { id: "kailan", name: "Kailan", unit: "Bunch", qtyOptions: ["1", "2", "3", "4", "5", "10", "15"] },
   { id: "kangkong", name: "Kangkong (Water Spinach)", unit: "Bunch" },
   { id: "lemon", name: "Lemon", unit: "Ctn" },
   { id: "lemongrass", name: "Lemongrass", unit: "Bunch" },
@@ -169,16 +171,16 @@ export const FRESH_PRODUCE_ITEMS: StockItem[] = [
   { id: "mint", name: "Mint", unit: "Bunch" },
   { id: "mixed-salad", name: "Mixed Salad", unit: "Bag", units: ["Ctn", "Bag"] },
   { id: "mushroom-button", name: "Mushroom (Button)", unit: "Box" },
-  { id: "pak-choy", name: "Pak Choy", unit: "Bunch" },
+  { id: "pak-choy", name: "Pak Choy", unit: "Bunch", qtyOptions: ["1", "2", "3", "4", "5", "10", "15"] },
   { id: "papaya", name: "Papaya", unit: "Head" },
   { id: "pineapple", name: "Pineapple", unit: "Head" },
   { id: "parsley", name: "Parsley", unit: "Pack" },
   { id: "potatoes", name: "Potatoes (Large) (Washed)", unit: "Bag" },
   { id: "pumpkin", name: "Pumpkin", unit: "Head" },
   { id: "red-onion", name: "Red Onion", unit: "kg" },
+  { id: "rocket-leaf", name: "Rocket Leaf", unit: "Bag" },
   { id: "shallot", name: "Shallot", unit: "Bag" },
   { id: "snake-beans", name: "Snake Beans", unit: "Bunch" },
-  { id: "spinach", name: "Spinach", unit: "Bag" },
   { id: "tomatoes", name: "Tomatoes (Big Red)", unit: "Bag", units: ["Ctn", "Bag"] },
   { id: "divider-veggie-1", name: "---", unit: "", isDivider: true },
   { id: "egg-700g", name: "Egg (700g)", unit: "Ctn" }
@@ -210,4 +212,24 @@ export const CAFE_ITEMS: StockItem[] = [
   { id: "garlic-aioli", name: "Garlic Aioli", unit: "Btl" },
   { id: "bbq-smokey", name: "BBQ (Smokey)", unit: "Btl" },
   { id: "mayo", name: "Mayonnaise", unit: "Btl" },
+];
+
+export const MEAT_ITEMS: StockItem[] = [
+  { id: "c-sliced", name: "C Sliced", unit: "kg" },
+  { id: "c-thigh-skin-on", name: "C Thigh Skin On", unit: "kg" },
+  { id: "c-thigh-skin-off", name: "C Thigh Skin Off", unit: "kg" },
+  { id: "c-minced", name: "C Minced", unit: "kg" },
+  { id: "c-wings", name: "C Wings", unit: "kg" },
+  { id: "p-belly", name: "P Belly", unit: "kg" },
+  { id: "p-minced", name: "P Minced", unit: "kg" },
+  { id: "b-chuck-tender", name: "B Chuck Tender", unit: "kg" },
+  { id: "b-topside", name: "B Topside", unit: "kg" },
+  { id: "divider-meat-1", name: "---", unit: "", isDivider: true },
+  { id: "whole-barramundi", name: "Whole Barramundi", unit: "Ctn" },
+  { id: "salmon-fillet", name: "Salmon Fillet", unit: "Ctn" },
+  { id: "barramundi-fillet", name: "Barramundi Fillet", unit: "Ctn" },
+  { id: "prawns", name: "Prawns", unit: "Ctn" },
+  { id: "pineapple-squid", name: "Pineapple Squid", unit: "Ctn" },
+  { id: "divider-meat-2", name: "---", unit: "", isDivider: true },
+  { id: "duck", name: "Duck", unit: "Pack" },
 ];

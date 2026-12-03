@@ -1,9 +1,9 @@
 import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Clipboard, ClipboardCheck, Trash2, Send, Search, Package, Leaf, Box, Coffee } from 'lucide-react';
-import { DRY_STOCK_ITEMS, PACKAGING_ITEMS, FRESH_PRODUCE_ITEMS, CAFE_ITEMS } from './constants';
+import { Clipboard, ClipboardCheck, Trash2, Send, Search, Package, Leaf, Box, Coffee, Beef } from 'lucide-react';
+import { DRY_STOCK_ITEMS, PACKAGING_ITEMS, FRESH_PRODUCE_ITEMS, CAFE_ITEMS, MEAT_ITEMS } from './constants';
 
-type TabType = 'dry-stock' | 'packaging' | 'fresh-produce' | 'cafe';
+type TabType = 'dry-stock' | 'packaging' | 'fresh-produce' | 'cafe' | 'meat';
 
 const QTY_OPTIONS = ['1', '2', '3', '4', '5'];
 
@@ -42,6 +42,7 @@ export default function App() {
       case 'packaging': return PACKAGING_ITEMS;
       case 'fresh-produce': return FRESH_PRODUCE_ITEMS;
       case 'cafe': return CAFE_ITEMS;
+      case 'meat': return MEAT_ITEMS;
       default: return [];
     }
   }, [activeTab]);
@@ -53,7 +54,7 @@ export default function App() {
   }, [currentItems, searchTerm]);
 
   const generateOrder = () => {
-    const tabTitle = activeTab === 'dry-stock' ? 'Dry Stock' : activeTab === 'packaging' ? 'Packaging' : activeTab === 'fresh-produce' ? 'Fresh Produce' : 'Cafe';
+    const tabTitle = activeTab === 'dry-stock' ? 'Dry Stock' : activeTab === 'packaging' ? 'Packaging' : activeTab === 'fresh-produce' ? 'Fresh Produce' : activeTab === 'cafe' ? 'Cafe' : 'Meat, Poultry & Seafood';
     
     const orderLines: string[] = [];
     currentItems.forEach(item => {
@@ -121,6 +122,7 @@ export default function App() {
     { id: 'packaging' as TabType, label: 'Packaging', icon: Package },
     { id: 'fresh-produce' as TabType, label: 'Fresh Produce', icon: Leaf },
     { id: 'cafe' as TabType, label: 'Cafe', icon: Coffee },
+    { id: 'meat' as TabType, label: 'Meat, Poultry & Seafood', icon: Beef },
   ];
 
   return (
@@ -211,10 +213,10 @@ export default function App() {
                             className="w-full h-full p-2 md:p-3 text-center text-base md:text-sm font-mono bg-white focus:bg-[#026877] focus:text-[#F5F5F0] outline-none transition-colors cursor-pointer"
                           >
                             <option value="-">-</option>
-                            {QTY_OPTIONS.map(n => (
+                            {(item.qtyOptions || QTY_OPTIONS).map(n => (
                               <option key={n} value={n}>{n}</option>
                             ))}
-                            {quantities[item.id] && quantities[item.id] !== '-' && !QTY_OPTIONS.includes(quantities[item.id]) && (
+                            {quantities[item.id] && quantities[item.id] !== '-' && !(item.qtyOptions || QTY_OPTIONS).includes(quantities[item.id]) && (
                               <option value={quantities[item.id]}>{quantities[item.id]}</option>
                             )}
                           </select>
@@ -320,7 +322,7 @@ export default function App() {
             <div className="bg-[#E4E3E0] p-3 md:p-4 border border-[#026877] text-[10px] md:text-[11px] font-mono leading-tight">
               <p className="uppercase font-bold mb-2">Instructions:</p>
               <ul className="list-disc list-inside space-y-1 opacity-70">
-                <li>Select a tab (Dry Stock, Packaging, Fresh Produce, or Cafe).</li>
+                <li>Select a tab (Dry Stock, Packaging, Fresh Produce, Cafe, or Meat, Poultry &amp; Seafood).</li>
                 <li>Enter quantities in the center column.</li>
                 <li>Items with empty, "0", or "-" values will be excluded.</li>
                 <li>Click "Reset Tab" to set all items in the current category to "-".</li>
