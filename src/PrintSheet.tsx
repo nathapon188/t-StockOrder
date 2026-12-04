@@ -114,12 +114,12 @@ export const PRINT_STYLES = `
     height: 6mm;
     vertical-align: middle;
   }
-  .print-table th { background: #d0d0d0; font-size: 8pt; text-transform: uppercase; text-align: left; }
+  .print-table th { background: #b8b8b8; font-size: 8pt; text-transform: uppercase; text-align: left; }
   .print-table .col-unit { width: 16mm; font-size: 8pt; text-align: center; }
   .print-table .col-box { width: 17mm; text-align: center; }
   .print-table td.col-item { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .print-table .alt-row td { background: #ececec; }
-  .print-table .divider-row td { height: 1.5mm; background: #9e9e9e; padding: 0; }
+  .print-table .alt-row td { background: #d6d6d6; }
+  .print-table .divider-row td { height: 1.5mm; background: #7a7a7a; padding: 0; }
   .print-page.compact .print-table { font-size: 7.5pt; }
   .print-page.compact .print-table th, .print-page.compact .print-table td { height: 5.3mm; padding: 0 1mm; }
   .print-page.compact .print-table th { font-size: 6.5pt; }
