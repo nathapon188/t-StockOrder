@@ -50,7 +50,7 @@ export const DRY_STOCK_ITEMS: StockItem[] = [
   { id: "sen-yai", name: "เส้นใหญ่(ตัดแล้ว)", unit: "Pack" },
   { id: "sen-pad-thai", name: "เส้นผัดไทย (Pigeon)", unit: "Ctn" },
   { id: "glass-noodles", name: "Gls/Noodles S (วุ้นเส้นห่อเล็ก)", unit: "Pack" },
-  { id: "glass-noodles", name: "Gls/Noodles L (วุ้นเส้นห่อใหญ่)", unit: "Pack" },
+  { id: "glass-noodles-l", name: "Gls/Noodles L (วุ้นเส้นห่อใหญ่)", unit: "Pack" },
   { id: "hokkian-noodles", name: "Hokkian Noodles", unit: "Pack" },
   { id: "fish-cake", name: "Fish cake", unit: "Pack" },
   { id: "roti-plain", name: "Roti Plain Malabah", unit: "Pack" },
