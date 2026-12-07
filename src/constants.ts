@@ -89,7 +89,7 @@ export const DRY_STOCK_ITEMS: StockItem[] = [
   { id: "container-4-8l", name: "4.8L Square Container with Lid", unit: "Unit" },
   { id: "container-3-1l", name: "3.1L Square Container with Lid", unit: "Unit" },
   { id: "sponge", name: "Scotch-Brite Sponge (Large)", unit: "Pc" },
-  { id: "wok-16", name: "Wok 16\" Deep", unit: "Unit" },
+  { id: "wok-16", name: "Wok 15\" Deep", unit: "Unit" },
   { id: "ladle-11-4", name: "Ladle w/wooden handle (11.4 cm)", unit: "Unit" },
   { id: "ladle-12-8", name: "Ladle w/wooden handle (12.8 cm)", unit: "Unit" },
   { id: "turner", name: "Turner (ตะหลิวยาว)", unit: "Unit" },
@@ -101,6 +101,8 @@ export const DRY_STOCK_ITEMS: StockItem[] = [
   { id: "gloves-s", name: "Powdered Gloved (S)", unit: "Box" },
   { id: "gloves-m", name: "Powdered Gloved (M)", unit: "Box" },
   { id: "gloves-l", name: "Powdered Gloved (L)", unit: "Box" },
+  { id: "thai-milk-tea", name: "Thai Milk Tea", unit: "Bag" },
+  { id: "pandan-leaf", name: "Pandan Leaf", unit: "Pack" },
 ];
 
 export const PACKAGING_ITEMS: StockItem[] = [
@@ -217,8 +219,8 @@ export const CAFE_ITEMS: StockItem[] = [
   { id: "bbq-smokey", name: "BBQ (Smokey)", unit: "Btl" },
   { id: "mayo", name: "Mayonnaise", unit: "Btl" },
   { id: "divider-cafe-4", name: "---", unit: "", isDivider: true },
-  { id: "cheesecake-lemon-passionfruit", name: "Cheesecake Lemon/Passionfruit", unit: "Each" },
-  { id: "carrot-cake", name: "Carrot Cake", unit: "Each" },
+  { id: "cheesecake-lemon-passionfruit", name: "Cheesecake Lemon/Passionfruit", unit: "Box" },
+  { id: "carrot-cake", name: "Carrot Cake", unit: "Box" },
   { id: "vanilla-ice-cream-10l", name: "Vanilla Ice Cream (10Lt)", unit: "Tub" },
 ];
 
