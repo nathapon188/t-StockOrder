@@ -239,6 +239,7 @@ export const MEAT_ITEMS: StockItem[] = [
   { id: "salmon-fillet", name: "Salmon Fillet", unit: "Ctn" },
   { id: "barramundi-fillet", name: "Barramundi Fillet", unit: "Ctn" },
   { id: "prawns", name: "Prawns", unit: "Ctn" },
+  { id: "softshell-crab", name: "Softshell Crab", unit: "Box" },
   { id: "pineapple-squid", name: "Pineapple Squid", unit: "Ctn" },
   { id: "divider-meat-2", name: "---", unit: "", isDivider: true },
   { id: "duck", name: "Duck", unit: "Pack" },
