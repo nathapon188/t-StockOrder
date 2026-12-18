@@ -224,16 +224,18 @@ export const CAFE_ITEMS: StockItem[] = [
   { id: "vanilla-ice-cream-10l", name: "Vanilla Ice Cream (10Lt)", unit: "Tub" },
 ];
 
+const KG_QTY_OPTIONS = ["1", "2", "3", "5", "10", "15", "20"];
+
 export const MEAT_ITEMS: StockItem[] = [
-  { id: "c-sliced", name: "C Breast Sliced", unit: "kg" },
-  { id: "c-thigh-skin-on", name: "C Maryland Skin On", unit: "kg" },
-  { id: "c-thigh-skin-off", name: "C Maryland Skin Off", unit: "kg" },
-  { id: "c-minced", name: "C Minced", unit: "kg" },
-  { id: "c-wings", name: "C Wings", unit: "kg" },
-  { id: "p-belly", name: "P Belly", unit: "kg" },
-  { id: "p-minced", name: "P Minced", unit: "kg" },
-  { id: "b-chuck-tender", name: "B Chuck Tender", unit: "kg" },
-  { id: "b-topside", name: "B Topside", unit: "kg" },
+  { id: "c-sliced", name: "C Breast Sliced", unit: "kg", qtyOptions: KG_QTY_OPTIONS },
+  { id: "c-thigh-skin-on", name: "C Maryland Skin On", unit: "kg", qtyOptions: KG_QTY_OPTIONS },
+  { id: "c-thigh-skin-off", name: "C Maryland Skin Off", unit: "kg", qtyOptions: KG_QTY_OPTIONS },
+  { id: "c-minced", name: "C Minced", unit: "kg", qtyOptions: KG_QTY_OPTIONS },
+  { id: "c-wings", name: "C Wings", unit: "kg", qtyOptions: KG_QTY_OPTIONS },
+  { id: "p-belly", name: "P Belly", unit: "kg", qtyOptions: KG_QTY_OPTIONS },
+  { id: "p-minced", name: "P Minced", unit: "kg", qtyOptions: KG_QTY_OPTIONS },
+  { id: "b-chuck-tender", name: "B Chuck Tender", unit: "kg", qtyOptions: KG_QTY_OPTIONS },
+  { id: "b-topside", name: "B Topside", unit: "kg", qtyOptions: KG_QTY_OPTIONS },
   { id: "divider-meat-1", name: "---", unit: "", isDivider: true },
   { id: "whole-barramundi", name: "Whole Barramundi", unit: "Ctn" },
   { id: "salmon-fillet", name: "Salmon Fillet", unit: "Ctn" },
