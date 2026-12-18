@@ -225,9 +225,9 @@ export const CAFE_ITEMS: StockItem[] = [
 ];
 
 export const MEAT_ITEMS: StockItem[] = [
-  { id: "c-sliced", name: "C Sliced", unit: "kg" },
-  { id: "c-thigh-skin-on", name: "C Thigh Skin On", unit: "kg" },
-  { id: "c-thigh-skin-off", name: "C Thigh Skin Off", unit: "kg" },
+  { id: "c-sliced", name: "C Breast Sliced", unit: "kg" },
+  { id: "c-thigh-skin-on", name: "C Maryland Skin On", unit: "kg" },
+  { id: "c-thigh-skin-off", name: "C Maryland Skin Off", unit: "kg" },
   { id: "c-minced", name: "C Minced", unit: "kg" },
   { id: "c-wings", name: "C Wings", unit: "kg" },
   { id: "p-belly", name: "P Belly", unit: "kg" },
